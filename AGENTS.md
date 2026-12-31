@@ -5,8 +5,7 @@
 
 ## Stack
 - Hugo static site.
-- Default language: English (`/`)
-- Spanish translations under `/es/`
+- English only (`/`)
 
 ## Commands
 - Build: `hugo --gc --minify`
@@ -22,16 +21,13 @@
 
 ## i18n rules
 - Keep English URLs stable.
-- Spanish content uses `.es.md` sibling files.
-- Use shared `translationKey` between translated posts.
-- Keep UI strings in `i18n/en.yaml` and `i18n/es.yaml`.
-- Include `hreflang` links for translated pages.
+- Keep UI strings in `i18n/en.yaml`.
 
 ## UI testing
 - Use `agent-browser` for visual checks before PR:
-  - home (`/`), spanish home (`/es/`)
-  - translated + untranslated posts
-  - header/nav, language switcher, RSS links
+  - home (`/`)
+  - posts
+  - header/nav, RSS links
 
 ## Generated output
 - `public/` is build output; do not hand-edit generated files.
