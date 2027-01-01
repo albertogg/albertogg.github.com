@@ -22,6 +22,13 @@ using the following command:
     ./blog draft <draft-name>
     ./blog undraft <draft-name>
 
+## Social preview images
+
+Pages use the site's default social card unless the `images` front matter list
+specifies an override. Open Graph and Twitter use the first image in the list.
+Use a page bundle filename, a path from the site's `static/` directory (such as
+`/images/MyPreview.jpg`), or an absolute HTTPS image URL.
+
 ## License
 
 This project runs with two licenses one for the content and one for the code.
