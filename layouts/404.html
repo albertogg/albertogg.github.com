@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <main class="post not-found">
+    <h1>{{ i18n "notFoundTitle" }}</h1>
+    <p>{{ i18n "notFoundMessage" }}</p>
+    <ul>
+      <li><a href="{{ .Site.Home.RelPermalink }}">{{ i18n "notFoundHomeLink" }}</a></li>
+      {{ with .Site.GetPage "blog" }}
+        <li><a href="{{ .RelPermalink }}">{{ i18n "notFoundNotesLink" }}</a></li>
+      {{ end }}
+    </ul>
+  </main>
+{{ end }}

@@ -33,3 +33,11 @@ whatIOfferBody:
     - Observability, scaling, and cloud cost optimization
 getInTouch:
   other: "Get in touch"
+notFoundTitle:
+  other: "404: Page not found"
+notFoundMessage:
+  other: "This page may have moved or no longer exists."
+notFoundHomeLink:
+  other: "Go to the homepage"
+notFoundNotesLink:
+  other: "Browse the notes"
