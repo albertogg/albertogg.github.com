@@ -14,6 +14,7 @@
     <meta name="twitter:image:src" content="{{ .Site.Params.Gravatar.Url }}?s=250">
     <meta name="twitter:domain" content="albertogrespan.com">
     <title>{{ .Page.Title }} &ndash; {{ .Site.Params.Author }}</title>
+    {{- partial "head-links.html" . }}
     <link href="https://fonts.googleapis.com/css?family=Noto+Serif" rel="stylesheet">
     {{ $style := resources.Get "resume/scss/style.scss" | css.Sass (dict "outputStyle" "compressed") }}
     <link rel="stylesheet" type="text/css" href="{{ $style.Permalink }}">

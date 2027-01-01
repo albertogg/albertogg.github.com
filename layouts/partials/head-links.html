@@ -1,0 +1,6 @@
+{{- if ne .Kind "404" }}
+    <link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+{{- with .OutputFormats.Get "RSS" }}
+    <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}">
+{{- end -}}
