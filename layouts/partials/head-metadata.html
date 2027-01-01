@@ -1,0 +1,27 @@
+{{- if eq .Kind "404" }}
+    <meta name="robots" content="noindex">
+{{- else }}
+    {{- $image := "images/social-card.jpg" | absURL }}
+    {{- with .Params.images }}
+      {{- with index . 0 }}
+        {{- $image = . | absURL }}
+        {{- with $.Resources.Get . }}
+          {{- $image = .Permalink }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- with .Description }}
+    <meta name="description" content="{{ . }}">
+    <meta property="og:description" content="{{ . }}">
+    <meta name="twitter:description" content="{{ . }}">
+    {{- end }}
+    <meta property="og:title" content="{{ .Title }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta property="og:image" content="{{ $image }}">
+    <meta property="og:type" content="{{ if and .IsPage (eq .Section "blog") }}article{{ else }}website{{ end }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@{{ .Site.Params.Connect.Twitter.Handle }}">
+    <meta name="twitter:creator" content="@{{ .Site.Params.Connect.Twitter.Handle }}">
+    <meta name="twitter:title" content="{{ .Title }}">
+    <meta name="twitter:image" content="{{ $image }}">
+{{- end -}}
