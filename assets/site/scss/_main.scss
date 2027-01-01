@@ -150,6 +150,24 @@
   }
 }
 
+.not-found {
+  p {
+    font-size: 1.5rem;
+  }
+
+  a {
+    color: var(--accent-color);
+    text-decoration: underline;
+    text-underline-offset: 0.12em;
+
+    &:hover {
+      color: var(--accent-color);
+      border-bottom: 0;
+      text-decoration-thickness: 2px;
+    }
+  }
+}
+
 .center-element {
   display: block;
   text-align: center;
