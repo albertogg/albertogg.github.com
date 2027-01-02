@@ -22,6 +22,20 @@ using the following command:
     ./blog draft <draft-name>
     ./blog undraft <draft-name>
 
+## Production smoke test
+
+After Cloudflare Pages finishes deploying, run this from the repository root
+with Python 3.8 or later:
+
+    python3 scripts/smoke-test.py
+
+The test makes 11 read-only GET requests to the public site to check the `www`
+redirects, the legacy post canonical, 404s, robots.txt, the sitemap, and the home
+and blog RSS feeds and their discovery links. It prints `PASS` or `FAIL` for
+each check and exits nonzero on failure. No credentials or local server are
+needed. Run it independently of `hugo --gc --minify`, which only checks the
+local build.
+
 ## Social preview images
 
 Pages use the site's default social card unless the `images` front matter list
