@@ -24,17 +24,22 @@ using the following command:
 
 ## Production smoke test
 
-After Cloudflare Pages finishes deploying, run this from the repository root
-with Python 3.8 or later:
+Once Cloudflare Pages reports a successful **production** deployment, run
+this from the repository root with [Hurl 8.1.0][hurl-release] on your `PATH`:
 
-    python3 scripts/smoke-test.py
+    hurl --test tests/production.hurl
 
-The test makes 11 read-only GET requests to the public site to check the `www`
-redirects, the legacy post canonical, 404s, robots.txt, the sitemap, and the home
-and blog RSS feeds and their discovery links. It prints `PASS` or `FAIL` for
-each check and exits nonzero on failure. No credentials or local server are
-needed. Run it independently of `hugo --gc --minify`, which only checks the
-local build.
+Or, once the workflow is on the default branch, go to **Actions → Production
+smoke test → Run workflow**. Select the default branch and check the box
+confirming Cloudflare Pages shows production deployed successfully. This
+workflow runs only on manual dispatch, not on pushes or a schedule.
+
+The suite makes 11 read-only GET requests to check `www` redirects, canonicals,
+custom 404s, robots.txt, the sitemap, and home and blog RSS discovery and feeds.
+Hurl exits nonzero on failure. The XML assertions check expected content and
+structure, but do not establish XML well-formedness or schema validity. No
+credentials or local server are needed. This checks the live site independently
+of the local `hugo --gc --minify` build.
 
 ## Social preview images
 
@@ -52,5 +57,6 @@ This project runs with two licenses one for the content and one for the code.
   Attribution-NonCommercial-ShareAlike 4.0 International License.][cc] license.
 
 [pages]: https://pages.cloudflare.com
+[hurl-release]: https://github.com/Orange-OpenSource/hurl/releases/tag/8.1.0
 [mit]: https://choosealicense.com/licenses/mit/
 [cc]: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
