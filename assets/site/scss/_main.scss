@@ -42,7 +42,8 @@
 }
 
 .posts-title {
-  margin-bottom: 0.6rem;
+  font-size: 1.5em;
+  margin: 0.83em 0 0.6rem;
 }
 
 .posts-list {
@@ -221,6 +222,8 @@
   .home-name {
     margin: 0;
     font-size: 2.4em;
+    font-weight: bold;
+    line-height: 1.2;
 
     a {
       color: var(--font-color-highlight);
