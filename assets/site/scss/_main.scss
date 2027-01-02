@@ -258,17 +258,6 @@
     gap: 0.5rem;
   }
 
-  .notes-archive-link {
-    color: var(--accent-color);
-    text-decoration: underline;
-    text-underline-offset: 0.12em;
-
-    &:hover {
-      border-bottom: 0;
-      text-decoration-thickness: 2px;
-    }
-  }
-
   .rss-icon,
   .contact-icons a {
     border-bottom: none;
