@@ -1,0 +1,42 @@
+name: Production smoke test
+
+on:
+  workflow_dispatch:
+    inputs:
+      production_deployed:
+        description: Cloudflare Pages shows production deployed successfully
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    if: ${{ inputs.production_deployed }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Install Hurl 8.1.0
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          version=8.1.0
+          package="hurl_${version}_amd64.deb"
+          # SHA-256 published with the official release asset.
+          sha256=c56222c8923d3940533ac3d7085f66cb6fa6c05639f33aaeef8d857ab70622f9
+          curl --fail --silent --show-error --location --connect-timeout 10 --max-time 60 \
+            --output "$package" "https://github.com/Orange-OpenSource/hurl/releases/download/$version/$package"
+          printf '%s  %s\n' "$sha256" "$package" | sha256sum --check
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends "./$package"
+          hurl --version
+
+      - name: Check public production site
+        run: hurl --test tests/production.hurl
