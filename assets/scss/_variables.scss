@@ -9,6 +9,7 @@ $day-bg-highlight: #e4e8f2;
 $day-fg: #6172b0;
 $day-fg-dark: #68709a;
 $day-link: #2e7de9;
+$day-article-link: #1f66c5;
 $day-accent: #007197;
 $day-border: #b4b5b9;
 
@@ -36,6 +37,7 @@ $themes: (
     "font-color-muted": $day-fg-dark,
     "font-color-highlight": $day-fg,
     "link-color": $day-link,
+    "article-link-color": $day-article-link,
     "accent-color": $day-accent,
     "border-color": $day-border,
   ),
@@ -47,6 +49,7 @@ $themes: (
     "font-color-muted": $moon-fg-dark,
     "font-color-highlight": $moon-fg,
     "link-color": $moon-link,
+    "article-link-color": $moon-link,
     "accent-color": $moon-accent,
     "border-color": $moon-border,
   )
