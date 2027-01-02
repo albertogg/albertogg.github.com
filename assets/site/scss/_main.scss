@@ -107,6 +107,25 @@
     @extend .inline-code;
   }
 
+  // Limit persistent underlines to prose, not the table of contents or controls.
+  > p, > ul, > ol, > blockquote {
+    a[href] {
+      color: var(--article-link-color);
+      text-decoration: underline;
+      text-underline-offset: 0.12em;
+
+      &:hover {
+        border-bottom: 0;
+        text-decoration-thickness: 2px;
+      }
+
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+    }
+  }
+
   pre {
     font-size: 1.125rem;
     background-color: var(--bg-color-code);
